@@ -63,6 +63,74 @@ namespace ProteinOnWheelsAPI.Migrations
                     b.ToTable("Categories");
                 });
 
+            modelBuilder.Entity("ProteinOnWheelsAPI.Models.MobileCart", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("MobileCarts");
+                });
+
+            modelBuilder.Entity("ProteinOnWheelsAPI.Models.MobileCartSchedule", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<TimeOnly>("ClosingTime")
+                        .HasColumnType("time without time zone");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<string>("GoogleMapsUrl")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsAvailable")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("LocationName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Message")
+                        .HasColumnType("text");
+
+                    b.Property<int>("MobileCartId")
+                        .HasColumnType("integer");
+
+                    b.Property<TimeOnly>("OpeningTime")
+                        .HasColumnType("time without time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MobileCartId");
+
+                    b.ToTable("MobileCartSchedules");
+                });
+
             modelBuilder.Entity("ProteinOnWheelsAPI.Models.Order", b =>
                 {
                     b.Property<int>("Id")
@@ -221,6 +289,17 @@ namespace ProteinOnWheelsAPI.Migrations
                         .IsRequired();
 
                     b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("ProteinOnWheelsAPI.Models.MobileCartSchedule", b =>
+                {
+                    b.HasOne("ProteinOnWheelsAPI.Models.MobileCart", "MobileCart")
+                        .WithMany()
+                        .HasForeignKey("MobileCartId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("MobileCart");
                 });
 
             modelBuilder.Entity("ProteinOnWheelsAPI.Models.Order", b =>

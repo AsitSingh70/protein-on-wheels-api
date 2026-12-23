@@ -20,4 +20,10 @@ public class AppDbContext : DbContext
     public DbSet<Order> Orders { get; set; }
 
     public DbSet<OrderItem> OrderItems { get; set; }
+
+    // Mobile Cart Management - New Feature
+
+    public DbSet<MobileCart> MobileCarts { get; set; }
+
+    public DbSet<MobileCartSchedule> MobileCartSchedules { get; set; }
 }
